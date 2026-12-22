@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url("favicon-32x32.png");
+    background-repeat: none;
+    background-size: cover;
+    color: hsl(0, 100%, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+body.light {
+    background: hsl(0, 0%, 93%);
+    color: hsl(223, 31%, 20%);
+}
+
+body.darkColor {
+    background: hsl(268, 71%, 12%);
+    color: hsl(52, 100%, 62%);
+}
+
+.container {
+    padding: 6.25rem 31.25rem;
+    height: auto;
+    margin: 0;
+    background: hsl(222, 26%, 31%);
+}
+
+body.light .container {
+    background: hsl(0, 0%, 90%);
+}
+
+body.darkColor .container {
+    background: hsl(268, 75%, 9%);
+}
+
+.calc {
+    width: 25rem;
+    margin: 0 auto;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.middle {
+    margin: 0.9375rem 0 0.9375rem 0;
+}
+
+.middle input {
+    width: 100%;
+    min-height: 5rem;
+    background: hsl(224, 36%, 15%);
+    border: 0 solid hsl(224, 36%, 15%);
+    color: hsl(0, 100%, 100%);
+    font-size: 1.875rem;
+    text-align: end;
+}
+
+body.light .middle input {
+    background: hsl(0, 100%, 100%);
+    color: hsl(222, 26%, 31%);
+}
+
+body.darkColor .middle input {
+    background: hsl(268, 71%, 12%);
+    color: hsl(52, 100%, 62%);
+}
+
+.bottom {
+    display: grid;
+    background: hsl(224, 36%, 15%);
+}
+
+body.light .bottom {
+    background: hsl(0, 5%, 81%);
+}
+
+body.darkColor .bottom {
+    background: hsl(268, 71%, 12%);
+}
+
+.bottom1 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 18.75rem;
+    gap: 0.9375rem;
+    margin: 0.9375rem;
+}
+
+.bottom2 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 4.375rem;
+    gap: 0.9375rem;
+    margin: 0 0.9375rem 0.9375rem 0.9375rem;
+}
+
+.btns {
+    border: none;
+}
+
+body.light .btns {
+    background: hsl(0, 0%, 90%);
+}
+
+body.darkColor .btns {
+    background: hsl(281, 89%, 26%);
+    color: hsl(52, 100%, 62%);
+}
+
+.btns:hover,
+.btns:focus {
+    filter: brightness(150%);
+    cursor: pointer;
+}
+
+.special {
+    color: hsl(0, 100%, 100%);
+    background: hsl(225, 21%, 49%);
+}
+
+body.light .special {
+    color: hsl(0, 100%, 100%);
+    background: hsl(185, 42%, 37%);
+}
+
+body.darkColor .special {
+    background: hsl(285, 91%, 52%);
+    color: hsl(0, 100%, 100%);
+}
+
+.specialT {
+    background: hsl(6, 63%, 50%);
+}
+
+body.light .specialT {
+    background: hsl(6, 63%, 50%);
+}
+
+body.darkColor .specialT {
+    background: hsl(176, 100%, 44%);
+    color: hsl(198, 20%, 13%);
+}
+
+.toggles {
+    width: 2.5rem;
+}
+
+.labels {
+    display: flex;
+    justify-content: space-around;
+    width: 2.5rem;
+    font-size: 0.875rem;
+}
+
+.labels label {
+    cursor: pointer;
+}
+
+.toggle {
+    position: relative;
+    width: 2.5rem;
+    height: 0.875rem;
+}
+
+.toggle input {
+    position: absolute;
+    opacity: 0;
+    z-index: 3;
+    cursor: pointer;
+}
+
+.track {
+    position: absolute;
+    inset: 0;
+    border-radius: 2.125rem;
+    background: hsl(224, 36%, 15%);
+    cursor: pointer;
+}
+
+body.light .track {
+    background: hsl(0, 5%, 81%);
+}
+
+.knob {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    top: 0.0625rem;
+    left: 0.125rem;
+    background: hsl(6, 63%, 50%);
+    border-radius: 50%;
+    transition: transform filter 0.3s;
+    cursor: pointer;
+}
+
+body.darkColor .knob {
+    background: hsl(176, 100%, 44%);
+}
+
+#one {
+    left: 0;
+}
+
+#two {
+    left: 0.8125rem;
+}
+
+#three {
+    left: 1.625rem;
+}
+
+#one:checked~.track .knob {
+    transform: translateX(0);
+}
+
+#two:checked~.track .knob {
+    transform: translateX(0.75rem);
+}
+
+#three:checked~.track .knob {
+    transform: translateX(1.5rem);
+}
+
+#one:hover~.track .knob,
+#two:hover~.track .knob,
+#three:hover~.track .knob,
+#one:focus~.track .knob,
+#two:focus~.track .knob,
+#three:focus~.track .knob {
+    filter: brightness(200%);
+}
+
+@media (max-width: 64rem) {
+    .container {
+        padding: 4rem 10rem;
+    }
+}
+
+@media (max-width: 48rem) {
+    .container {
+        padding: 2rem 3rem;
+    }
+}
+
+@media (max-width: 30rem) {
+    body {
+        justify-content: flex-start;
+        padding-top: 2rem;
+    }
+
+    .container {
+        padding: 1rem;
+        background: transparent;
+        width: 100%;
+    }
+
+    body.light .container,
+    body.darkColor .container {
+        background: transparent;
+    }
+
+    .calc {
+        width: 100%;
+        max-width: 23.4375rem;
+    }
+
+    .bottom1 {
+        min-height: 15rem;
+        gap: 0.625rem;
+        margin: 0.625rem;
+    }
+
+    .bottom2 {
+        min-height: 3.75rem;
+        gap: 0.625rem;
+        margin: 0 0.625rem 0.625rem 0.625rem;
+    }
+}
